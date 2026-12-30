@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from app.routers import jobs
 
 app = FastAPI(
     title="IntelliHire API",
@@ -21,3 +21,4 @@ def health():
     }
 
 
+app.include_router(jobs.router)

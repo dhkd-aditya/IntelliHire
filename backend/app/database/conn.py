@@ -42,6 +42,20 @@ def test_db_connection():
         print("Database connection failed:", error)
 
     finally:
-        
+
         if connection is not None and connection.is_connected():
             connection.close()
+
+
+
+
+def get_db():
+
+    connection = get_db_connection()
+
+    try:
+        yield connection
+
+    finally:
+        connection.close()
+
