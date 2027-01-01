@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from app.routers import jobs
 from app.routers import candidates
 from app.routers import applications
+from app.routers import resumes
 app = FastAPI(
     title="IntelliHire API",
     description="ML-Powered Recruitment Intelligence Platform",
@@ -25,3 +26,4 @@ def health():
 app.include_router(jobs.router)
 app.include_router(candidates.router)
 app.include_router(applications.router)
+app.include_router(resumes.router)
